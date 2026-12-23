@@ -1,0 +1,25 @@
+name = "southern-ohio-waterfowl-hq"
+main = "worker/index.ts"
+compatibility_date = "2025-06-20"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "waterfowl-hq"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "waterfowl-hq-photos"
+
+[vars]
+APP_NAME = "Southern Ohio Waterfowl HQ"
+# Set VITE_MAPTILER_KEY in .env.local for satellite imagery in the browser.
+# Configure ALLOWED_ORIGIN to your deployed domain before production.
+ALLOWED_ORIGIN = "*"

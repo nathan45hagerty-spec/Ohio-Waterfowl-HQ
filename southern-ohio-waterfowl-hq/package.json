@@ -1,0 +1,30 @@
+{
+  "name": "southern-ohio-waterfowl-hq",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "npm run build && wrangler deploy",
+    "db:create": "wrangler d1 create waterfowl-hq",
+    "db:migrate:local": "wrangler d1 migrations apply waterfowl-hq --local",
+    "db:migrate:remote": "wrangler d1 migrations apply waterfowl-hq --remote"
+  },
+  "dependencies": {
+    "maplibre-gl": "^5.6.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250620.0",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "wrangler": "^4.23.0"
+  }
+}
